@@ -1,0 +1,12 @@
+# .github/metadata.yaml
+description: "Sampled sound for Swift: a signal to and from a WAVE file, its loudness, and any file AVFoundation reads."
+topics:
+  - compositions
+  - audio
+  - sound
+  - loudness
+homepage: "https://rule.codes"
+readme:
+  family: E
+platforms: apple
+layer: compositions
