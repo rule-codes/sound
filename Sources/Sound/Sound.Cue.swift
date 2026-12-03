@@ -53,7 +53,8 @@ extension Signal where Sample == Float {
             let length = Swift.min(ticks(cue.length), available - from)
             let cut = try source.cropped(from: Ordinal(from), count: Cardinal(length))
             let stretch = try source.channels == 1 ? Self(rate: cut.rate, channels: [cut.channel(0), cut.channel(0)]) : cut
-            let piece = stretch
+            let piece =
+                stretch
                 .faded(
                     in: Cardinal(Swift.min(ticks(cue.rise), length / 2)),
                     out: Cardinal(Swift.min(ticks(cue.fall), length / 2))
