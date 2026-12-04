@@ -14,11 +14,11 @@ let package = Package(
     products: [
         .library(name: "Sound", targets: ["Sound"]),
         .library(name: "Sound File", targets: ["Sound File"]),
-        .library(name: "Sound Decoding", targets: ["Sound Decoding"]),
+        .library(name: "Sound AVFoundation", targets: ["Sound AVFoundation"]),
     ],
     traits: [
         .trait(name: "File", description: "Sound File: a sound kept in a WAVE file through swift-file-system"),
-        .trait(name: "Decoding", description: "Sound Decoding: any sound file AVFoundation reads, decoded into a signal"),
+        .trait(name: "Path", description: "Sound AVFoundation: any sound file AVFoundation reads, decoded into a signal; brings swift-path in for the path"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/signal", branch: "main"),
@@ -47,7 +47,7 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Sound Decoding",
+            name: "Sound AVFoundation",
             dependencies: [
                 .target(name: "Sound"),
                 .product(name: "Path", package: "path"),
@@ -70,11 +70,11 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "Sound Decoding Tests",
+            name: "Sound AVFoundation Tests",
             dependencies: [
                 .target(name: "Sound"),
                 .target(name: "Sound File"),
-                .target(name: "Sound Decoding"),
+                .target(name: "Sound AVFoundation"),
                 .product(name: "File System", package: "file-system"),
                 .product(name: "Numeric", package: "numeric"),
             ]

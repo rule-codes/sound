@@ -1,4 +1,4 @@
-#if Decoding && canImport(AVFoundation)
+#if Path && canImport(AVFoundation)
     import AVFoundation
     public import Path
     import Path_Foundation_Integration

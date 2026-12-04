@@ -1,8 +1,8 @@
-#if File && Decoding && canImport(AVFoundation)
+#if File && Path && canImport(AVFoundation)
     import File_System
     import Numeric
     import Sound
-    import Sound_Decoding
+    import Sound_AVFoundation
     import Sound_File
     import Testing
 

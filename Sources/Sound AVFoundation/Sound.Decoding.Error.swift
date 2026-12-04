@@ -1,4 +1,4 @@
-#if Decoding && canImport(AVFoundation)
+#if Path && canImport(AVFoundation)
     public import Sound
 
     extension Sound.Decoding {
