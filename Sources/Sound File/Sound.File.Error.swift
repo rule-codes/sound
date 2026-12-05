@@ -1,5 +1,5 @@
 #if File
-    public import RIFF
+    public import Microsoft_RIFF
     public import Sound
 
     extension Sound.File {
@@ -10,7 +10,7 @@
             /// The file could not be written, with the file system's reason.
             case unwritable(Swift.String)
             /// The bytes are not a RIFF form, or the form is too long for one.
-            case riff(RIFF.Error)
+            case riff(Microsoft.RIFF.Error)
             /// The form is not a sound this package reads, or the sound cannot be written as one.
             case sound(Sound.Error)
         }

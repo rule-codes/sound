@@ -64,7 +64,7 @@
 
         @Test func `a RIFF form that is not WAVE fails with sound`() throws {
             let path = try Self.directory() / "other.riff"
-            try File(path).write.atomic(contentsOf: try RIFF.serialize(RIFF.Form(type: try #require(RIFF.Identifier("AVI ")), chunks: [])))
+            try File(path).write.atomic(contentsOf: try Microsoft.RIFF.serialize(Microsoft.RIFF.Form(type: try #require(Microsoft.RIFF.Identifier("AVI ")), chunks: [])))
             #expect(throws: Sound.File.Error.sound(.wave(.form))) { try Signal<Float>(reading: path) }
         }
     }

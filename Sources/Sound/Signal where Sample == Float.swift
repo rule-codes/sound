@@ -1,5 +1,5 @@
 import Numeric
-public import RIFF
+public import Microsoft_RIFF
 public import Rational
 public import Signal
 
@@ -10,7 +10,7 @@ extension Signal where Sample == Float {
     /// run from −1 to just under 1 in steps of 2⁻²³; 32-bit floats are taken as they are and 64-bit floats narrowed
     /// to `Float`. Bytes past the last whole tick are left out. Any other encoding or width fails with `.encoding`, a
     /// rate of zero with `.rate`, and a form of no channels with `.signal(.channels)`.
-    public init(_ wave: RIFF.WAVE) throws(Sound.Error) {
+    public init(_ wave: Microsoft.RIFF.WAVE) throws(Sound.Error) {
         let format = wave.format
         let samples: [Float]
         switch format.encoding {

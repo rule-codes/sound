@@ -1,7 +1,7 @@
-public import RIFF
+public import Microsoft_RIFF
 public import Signal
 
-extension RIFF.WAVE {
+extension Microsoft.RIFF.WAVE {
     /// A sound as a WAVE form, at its rate, its channels and ticks in their order, its samples written as `form` says.
     ///
     /// Whole numbers are the sample times 2 to the power of the bits less one, rounded to the nearest, ties to even,

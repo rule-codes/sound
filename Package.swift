@@ -33,7 +33,7 @@ let package = Package(
             name: "Sound",
             dependencies: [
                 .product(name: "Signal", package: "signal"),
-                .product(name: "RIFF", package: "microsoft-riff"),
+                .product(name: "Microsoft RIFF", package: "microsoft-riff"),
                 .product(name: "Rational", package: "rational"),
                 .product(name: "Numeric", package: "numeric"),
             ]

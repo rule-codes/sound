@@ -15,15 +15,15 @@
             } catch {
                 throw .unreadable(Swift.String(describing: error))
             }
-            let form: RIFF.Form
+            let form: Microsoft.RIFF.Form
             do throws(RIFF.Error) {
-                form = try RIFF.parse(bytes)
+                form = try Microsoft.RIFF.parse(bytes)
             } catch {
                 throw .riff(error)
             }
-            let wave: RIFF.WAVE
+            let wave: Microsoft.RIFF.WAVE
             do throws(RIFF.WAVE.Error) {
-                wave = try RIFF.WAVE(form)
+                wave = try Microsoft.RIFF.WAVE(form)
             } catch {
                 throw .sound(.wave(error))
             }
@@ -40,9 +40,9 @@
         /// A sound that cannot be written as WAVE fails with `.sound`, one too long for a RIFF form with `.riff`, and a
         /// file that cannot be written with `.unwritable` and the file system's reason.
         public func write(to path: Path, as form: Sound.Form = .standard) throws(Sound.File.Error) {
-            let wave: RIFF.WAVE
+            let wave: Microsoft.RIFF.WAVE
             do throws(Sound.Error) {
-                wave = try RIFF.WAVE(self, as: form)
+                wave = try Microsoft.RIFF.WAVE(self, as: form)
             } catch {
                 throw .sound(error)
             }
