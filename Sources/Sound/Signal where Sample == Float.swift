@@ -1,5 +1,5 @@
-import Numeric
 public import Microsoft_RIFF
+import Numeric
 public import Rational
 public import Signal
 
