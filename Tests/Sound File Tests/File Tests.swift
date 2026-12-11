@@ -5,7 +5,6 @@
     import Testing
 
     @Suite struct `File Tests` {
-        /// A new, empty directory of its own under the system's temporary directory.
         static func directory() throws -> File.Path {
             let path = try File.Path.Temporary.deterministic(prefix: "sound-", key: Swift.String(UInt64.random(in: 0...UInt64.max)), suffix: "")
             try File.Directory(path).create.recursive()
@@ -16,7 +15,6 @@
             try File.Directory.Contents.names(at: File.Directory(directory)).compactMap { name in Swift.String(name) }.sorted()
         }
 
-        /// Half a second of two channels at 48 kHz, each a different ramp through the whole range.
         static func stereo() throws -> Signal<Float> {
             try Signal(rate: try Rate(Integer(48_000)), channels: 2, count: 24_000) { tick, channel in
                 let share = Float(Int(bitPattern: tick)) / 24_000

@@ -8,7 +8,6 @@ import Testing
         do { return try Rate(Integer(44_100)) } catch { preconditionFailure("44100 is a positive rate") }
     }()
 
-    /// Whole numbers spread over a width's whole range, its two ends among them, for three channels.
     static func wholes(bits: UInt16, ticks: Int = 64) -> [Int32] {
         let top = Int64(1) << (bits - 1)
         return (0..<(ticks * 3)).map { index in

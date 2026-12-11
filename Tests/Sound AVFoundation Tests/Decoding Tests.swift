@@ -11,7 +11,6 @@
             do { return try Rate(Integer(48_000)) } catch { preconditionFailure("48000 is a positive rate") }
         }()
 
-        /// One second of two different tones at 48 kHz, written as 24-bit WAVE in a directory of its own.
         static func written() throws -> (sound: Signal<Float>, path: File.Path) {
             let sound = try Signal(rate: rate, channels: 2, count: 48_000) { tick, channel in
                 let t = Double(Int(bitPattern: tick)) / 48_000

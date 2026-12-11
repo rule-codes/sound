@@ -4,10 +4,6 @@
     public import Sound
 
     extension Signal where Sample == Float {
-        /// The sound in the WAVE file at a path, read whole, as `init(_:)` of a `RIFF.WAVE` reads it.
-        ///
-        /// A file that cannot be read fails with `.unreadable` and the file system's reason, bytes that are not a RIFF
-        /// form with `.riff`, and a form that is no sound this package reads with `.sound`.
         public init(reading path: Path) throws(Sound.File.Error) {
             let bytes: [Byte]
             do throws(File.System.Read.Full.Error) {
@@ -34,11 +30,6 @@
             }
         }
 
-        /// The sound written as a WAVE file at a path, its samples as `form` says, replacing any file there, whole or not
-        /// at all: the bytes go through the file system's atomic write, into a file beside the path renamed into place.
-        ///
-        /// A sound that cannot be written as WAVE fails with `.sound`, one too long for a RIFF form with `.riff`, and a
-        /// file that cannot be written with `.unwritable` and the file system's reason.
         public func write(to path: Path, as form: Sound.Form = .standard) throws(Sound.File.Error) {
             let wave: Microsoft.RIFF.WAVE
             do throws(Sound.Error) {

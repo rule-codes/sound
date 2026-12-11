@@ -4,7 +4,6 @@ import Testing
 @Suite struct `Cue Tests` {
     static func rate() throws -> Rate { try Rate(1000) }
 
-    /// `numerator` thousandths of a second, exactly.
     static func milliseconds(_ numerator: Int, over denominator: Int = 1) throws -> Rational {
         try Rational(numerator: numerator, denominator: 1000 * denominator)
     }

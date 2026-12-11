@@ -5,11 +5,6 @@
     public import Sound
 
     extension Signal where Sample == Float {
-        /// The sound file at a path, any AVFoundation reads, decoded whole into two channels at `rate` ticks a second,
-        /// played `faster` times as fast with its pitch kept by AVFoundation's time-pitch unit at its finest overlap:
-        /// at 1 it is the file as it is, but for the unit's first 50 ms, in which it settles. Its length is the file's
-        /// in seconds over `faster`, in ticks, rounded down. A speed that is not positive, or a file AVFoundation
-        /// cannot read or render, fails with `.reader`. The path becomes a URL only at AVFoundation's edge.
         public init(decoding path: Path, rate: Rate, faster: Double = 1) throws(Sound.Decoding.Error) {
             guard faster > 0 else { throw .reader("a sound plays at a positive speed, not \(faster)") }
             let url = URL(path)
@@ -21,8 +16,6 @@
             }
         }
 
-        /// The file played through a time-pitch unit into an offline engine at `hertz`, two channels; a failure of
-        /// AVFoundation's becomes `.reader` with its description.
         static func rendered(_ url: URL, hertz: Double, faster: Double) throws(Sound.Decoding.Error) -> (left: [Float], right: [Float]) {
             // swift-linter:disable:next do throws for typed catch
             // REASON: AVAudioFile and AVAudioEngine throw untyped; their errors become Error.reader.

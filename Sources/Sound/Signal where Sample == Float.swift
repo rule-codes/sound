@@ -4,12 +4,6 @@ public import Rational
 public import Signal
 
 extension Signal where Sample == Float {
-    /// The sound a WAVE form holds, full scale at 1, at the form's rate, its channels and ticks in their order.
-    ///
-    /// Whole numbers of 1 to 32 bits are divided by 2 to the power of the bits of their bytes less one, so 24 bits
-    /// run from −1 to just under 1 in steps of 2⁻²³; 32-bit floats are taken as they are and 64-bit floats narrowed
-    /// to `Float`. Bytes past the last whole tick are left out. Any other encoding or width fails with `.encoding`, a
-    /// rate of zero with `.rate`, and a form of no channels with `.signal(.channels)`.
     public init(_ wave: Microsoft.RIFF.WAVE) throws(Sound.Error) {
         let format = wave.format
         let samples: [Float]

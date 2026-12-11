@@ -3,9 +3,6 @@ public import Signal
 
 extension Sound {
 
-    /// A stretch of a sound laid on a film: what it is taken from, when it enters, where in its source it starts,
-    /// how long it plays, how long it rises from silence and falls to it, and its gain. Times are exact seconds;
-    /// they become ticks only where the cue is laid.
     public struct Cue<Source: Hashable & Sendable>: Sendable, Hashable {
         public var source: Source
         public var at: Rational
