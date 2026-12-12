@@ -34,7 +34,8 @@ extension Signal where Sample == Float {
         }
         let ticks = wave.count * Int(format.channels)
         do throws(Signal<Float>.Error) {
-            try self.init(rate: rate, channels: Cardinal(UInt(format.channels)), samples: Array(samples.prefix(ticks)))
+            let kept = samples.count > ticks ? Array(samples.prefix(ticks)) : samples
+            try self.init(rate: rate, channels: Cardinal(UInt(format.channels)), samples: kept)
         } catch {
             throw .signal(error)
         }
