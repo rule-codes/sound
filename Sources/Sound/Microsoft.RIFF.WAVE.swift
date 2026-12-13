@@ -7,7 +7,7 @@ extension Microsoft.RIFF.WAVE {
         guard frequency.denominator == .one, let rate = frequency.numerator.exactly(UInt32.self) else { throw .rate }
         guard let channels = UInt16(exactly: Int(bitPattern: sound.channels)) else { throw .channels }
         if case .whole(let bits) = form, ![8, 16, 24, 32].contains(bits) { throw .encoding(.integer, bits: bits) }
-        do throws(RIFF.WAVE.Error) {
+        do throws(Microsoft.RIFF.WAVE.Error) {
             switch form {
             case .float:
                 try self.init(rate: rate, channels: channels, floats: sound.samples)

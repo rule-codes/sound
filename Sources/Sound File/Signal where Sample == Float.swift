@@ -12,13 +12,13 @@
                 throw .unreadable(Swift.String(describing: error))
             }
             let form: Microsoft.RIFF.Form
-            do throws(RIFF.Error) {
+            do throws(Microsoft.RIFF.Error) {
                 form = try Microsoft.RIFF.parse(bytes)
             } catch {
                 throw .riff(error)
             }
             let wave: Microsoft.RIFF.WAVE
-            do throws(RIFF.WAVE.Error) {
+            do throws(Microsoft.RIFF.WAVE.Error) {
                 wave = try Microsoft.RIFF.WAVE(form)
             } catch {
                 throw .sound(.wave(error))
@@ -38,7 +38,7 @@
                 throw .sound(error)
             }
             let bytes: [Byte]
-            do throws(RIFF.Error) {
+            do throws(Microsoft.RIFF.Error) {
                 bytes = try wave.serialize()
             } catch {
                 throw .riff(error)
