@@ -42,16 +42,16 @@ let package = Package(
             name: "Sound File",
             dependencies: [
                 .target(name: "Sound"),
-                .product(name: "Path", package: "path"),
-                .product(name: "File System", package: "file-system"),
+                .product(name: "Path", package: "path", condition: .when(traits: ["File"])),
+                .product(name: "File System", package: "file-system", condition: .when(traits: ["File"])),
             ]
         ),
         .target(
             name: "Sound AVFoundation",
             dependencies: [
                 .target(name: "Sound"),
-                .product(name: "Path", package: "path"),
-                .product(name: "Path Foundation Integration", package: "path"),
+                .product(name: "Path", package: "path", condition: .when(traits: ["Path"])),
+                .product(name: "Path Foundation Integration", package: "path", condition: .when(traits: ["Path"])),
             ]
         ),
         .testTarget(
