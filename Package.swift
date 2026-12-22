@@ -65,7 +65,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Sound"),
                 .target(name: "Sound File"),
-                .product(name: "File System", package: "file-system"),
+                .product(name: "File System", package: "file-system", condition: .when(traits: ["File"])),
             ]
         ),
         .testTarget(
@@ -74,7 +74,7 @@ let package = Package(
                 .target(name: "Sound"),
                 .target(name: "Sound File"),
                 .target(name: "Sound AVFoundation"),
-                .product(name: "File System", package: "file-system"),
+                .product(name: "File System", package: "file-system", condition: .when(traits: ["File"])),
                 .product(name: "Numeric", package: "numeric"),
             ]
         ),
