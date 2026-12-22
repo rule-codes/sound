@@ -57,8 +57,7 @@ let package = Package(
         .testTarget(
             name: "Sound Tests",
             dependencies: [
-                .target(name: "Sound"),
-                .product(name: "Numeric", package: "numeric"),
+                .target(name: "Sound")
             ]
         ),
         .testTarget(
