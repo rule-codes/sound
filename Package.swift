@@ -42,6 +42,7 @@ let package = Package(
             name: "Sound File",
             dependencies: [
                 .target(name: "Sound"),
+                .product(name: "Microsoft RIFF", package: "microsoft-riff", condition: .when(traits: ["File"])),
                 .product(name: "Path", package: "path", condition: .when(traits: ["File"])),
                 .product(name: "File System", package: "file-system", condition: .when(traits: ["File"])),
             ]
@@ -57,7 +58,9 @@ let package = Package(
         .testTarget(
             name: "Sound Tests",
             dependencies: [
-                .target(name: "Sound")
+                .target(name: "Sound"),
+                .product(name: "Microsoft RIFF", package: "microsoft-riff"),
+                .product(name: "Signal", package: "signal"),
             ]
         ),
         .testTarget(
