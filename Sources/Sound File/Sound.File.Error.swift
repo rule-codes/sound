@@ -3,7 +3,7 @@
     public import Sound
 
     extension Sound.File {
-        public enum Error: Swift.Error, Hashable, Sendable {
+        public enum Error: Swift.Error, Hashable {
             case unreadable(Swift.String)
             case unwritable(Swift.String)
             case riff(Microsoft.RIFF.Error)
