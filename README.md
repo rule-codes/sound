@@ -10,7 +10,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/sound", branch: "main")`
 - `.product(name: "Sound", package: "sound")`
-- `.product(name: "Sound File", package: "sound")`
+- `.product(name: "Sound File", package: "sound")`, which needs `traits: ["File"]` on the `.package` line
 - `.product(name: "Sound AVFoundation", package: "sound")`
 
 ## Products
