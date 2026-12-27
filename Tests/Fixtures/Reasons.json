@@ -1,0 +1,44 @@
+[
+  {
+    "place": "Sources/Sound File/Signal where Sample == Float.swift write unseen",
+    "digest": "bd3db281df33ef99",
+    "claim": "safe",
+    "reason": "This line hands `Result.init(catching:)`, `mapError(_:)` and `get()` a closure that calls `wave.serialize()` and the case `Sound.File.Error.riff`. They state no condition: each runs what it is given, or gives back the value or throws the error it holds.",
+    "writer": 9614
+  },
+  {
+    "place": "Sources/Sound File/Signal where Sample == Float.swift write unseen",
+    "digest": "111b28d4fa34362d",
+    "claim": "safe",
+    "reason": "This line hands `Result.init(catching:)`, `mapError(_:)` and `get()` a closure that calls `wave.serialize()` and the case `Sound.File.Error.riff`. They state no condition: each runs what it is given, or gives back the value or throws the error it holds.",
+    "writer": 9614
+  },
+  {
+    "place": "Sources/Sound/Microsoft.RIFF.WAVE.swift init conversion",
+    "digest": "86c6951de77b34cb-b4e7a05900219e69",
+    "claim": "safe",
+    "reason": "`guard !sample.isNaN` stands before it, so `scaled` is a number or infinite, and the `min` and `max` of this line hold it in -scale...scale - 1. The guard on `[8, 16, 24, 32].contains(bits)` makes `scale` 2 to the power bits - 1, at most 2 to the power 31, so both ends are whole numbers an Int32 holds.",
+    "writer": 9614
+  },
+  {
+    "place": "Sources/Sound/Sound.Cue.swift laid call",
+    "digest": "e49ed99ffdab1fb3-3e0d7d8bff1ad2e0",
+    "claim": "safe",
+    "reason": "The stop below is the plus of whole samples whose sum does not fit. `laid` stands in `extension Signal where Sample == Float`, and the plus of two floats gives a float for every pair, infinity and not a number included.",
+    "writer": 9614
+  },
+  {
+    "place": "Sources/Sound/Microsoft.RIFF.WAVE.swift Microsoft.RIFF.WAVE.init unrun",
+    "digest": "dcb3613e0b91c155",
+    "claim": "unreachable",
+    "reason": "The initializers of WAVE throw for no channels, samples that end within a tick, a width outside 1...32 or a whole number too wide for it. A Signal has at least one channel and only whole ticks; the guard on `[8, 16, 24, 32].contains(bits)` keeps the width, and the `min` and `max` in `wholes` keep each number within it. The compiler asks for the catch, for those initializers are declared to throw.",
+    "writer": 9614
+  },
+  {
+    "place": "Sources/Sound/Signal where Sample == Float.swift Signal.spliced comparison",
+    "digest": "6ce855a663e77836",
+    "claim": "unnoticeable",
+    "reason": "Where `until` equals `from` the guard only saves work: without it `cropped(from:count:)` gives a signal of no ticks, and appending that to `joined` gives the same samples.",
+    "writer": 9614
+  }
+]
