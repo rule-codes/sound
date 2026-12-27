@@ -6,7 +6,7 @@
 
     extension Signal where Sample == Float {
         public init(decoding path: Path, rate: Rate, faster: Double = 1) throws(Sound.Decoding.Error) {
-            guard faster > 0 else { throw .reader("a sound plays at a positive speed, not \(faster)") }
+            guard (1.0 / 32...32).contains(faster) else { throw .reader("a sound plays at a speed from 1/32 to 32, not \(faster)") }
             let url = URL(path)
             let channels = try Self.rendered(url, hertz: rate.frequency.approximation(as: Double.self), faster: faster)
             do throws(Signal<Float>.Error) {
@@ -38,7 +38,10 @@
                 defer { engine.stop() }
                 player.scheduleFile(file, at: nil)
                 try player.playAudio()
-                let total = Int(Double(file.length) / file.processingFormat.sampleRate / faster * hertz)
+                let ticks = Double(file.length) / file.processingFormat.sampleRate / faster * hertz
+                guard let total = Int(exactly: ticks.rounded(.towardZero)) else {
+                    throw Sound.Decoding.Error.reader("\(url.lastPathComponent) is too long to decode at \(hertz) Hz")
+                }
                 guard let buffer = AVAudioPCMBuffer(pcmFormat: engine.manualRenderingFormat, frameCapacity: 4096) else {
                     throw Sound.Decoding.Error.reader("no buffer for \(url.lastPathComponent)")
                 }

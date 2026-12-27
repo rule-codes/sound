@@ -44,7 +44,7 @@ extension Signal where Sample == Float {
         var laid = try Self.silence(rate: rate, channels: 2, count: count)
         for cue in cues where cue.length * 20 > 1 {
             guard let source = sources[cue.source] else { continue }
-            let available = UInt(Int(bitPattern: source.count))
+            let available = UInt(bitPattern: Int(bitPattern: source.count))
             let from = ticks(cue.from)
             guard from < available else { continue }
             let length = Swift.min(ticks(cue.length), available - from)

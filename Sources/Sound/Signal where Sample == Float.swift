@@ -10,7 +10,7 @@ extension Signal where Sample == Float {
         switch format.encoding {
         case .integer:
             guard let wholes = wave.wholes else { throw .encoding(format.encoding, bits: format.bits) }
-            let container = Int(format.bits + 7) / 8 * 8
+            let container = (Int(format.bits) + 7) / 8 * 8
             let scale = Float(sign: .plus, exponent: container - 1, significand: 1)
             samples = wholes.map { Float($0) / scale }
 
@@ -32,9 +32,9 @@ extension Signal where Sample == Float {
         } catch {
             throw .rate
         }
-        let ticks = wave.count * Int(format.channels)
+        let rest = samples.count % Swift.max(Int(format.channels), 1)
         do throws(Signal<Float>.Error) {
-            let kept = samples.count > ticks ? Array(samples.prefix(ticks)) : samples
+            let kept = rest > 0 ? Array(samples.dropLast(rest)) : samples
             try self.init(rate: rate, channels: Cardinal(UInt(format.channels)), samples: kept)
         } catch {
             throw .signal(error)
@@ -44,7 +44,7 @@ extension Signal where Sample == Float {
 
 extension Signal where Sample == Float {
     public func spliced(_ stretches: [Range<Rational>]) throws(Error) -> Self {
-        let available = UInt(Int(bitPattern: count))
+        let available = UInt(bitPattern: Int(bitPattern: count))
         func tick(_ instant: Rational) -> UInt { Swift.min(rate.nearest(to: instant).clamped(UInt.self), available) }
         var joined = try cropped(from: .zero, count: .zero)
         for stretch in stretches {

@@ -54,6 +54,31 @@
             }
         }
 
+        @Test func `a path that cannot be written fails with unwritable`() throws {
+            let sound = try Self.stereo()
+            let path = try Self.directory() / "none" / "sound.wav"
+            #expect {
+                try sound.write(to: path)
+            } throws: { error in
+                guard case .unwritable = error as? Sound.File.Error else { return false }
+                return true
+            }
+        }
+
+        @Test func `a sound no WAVE can hold fails with sound, and no file is written`() throws {
+            let directory = try Self.directory()
+            let sound = try Self.stereo()
+            #expect(throws: Sound.File.Error.sound(.encoding(.integer, bits: 12))) { try sound.write(to: directory / "sound.wav", as: .whole(bits: 12)) }
+            #expect(try Self.names(in: directory) == [])
+        }
+
+        @Test func `a WAVE of an encoding that is no sound fails with sound`() throws {
+            let path = try Self.directory() / "other.wav"
+            let other = Microsoft.RIFF.WAVE(format: .init(encoding: .other(2), channels: 1, rate: 44_100, bits: 4), data: [Byte(bitPattern: 0)])
+            try File(path).write.atomic(contentsOf: try other.serialize())
+            #expect(throws: Sound.File.Error.sound(.encoding(.other(2), bits: 4))) { try Signal<Float>(reading: path) }
+        }
+
         @Test func `bytes that are not RIFF fail with riff`() throws {
             let path = try Self.directory() / "text.wav"
             try File(path).write.atomic("not a sound file")

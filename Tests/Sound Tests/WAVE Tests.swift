@@ -107,11 +107,28 @@ import Testing
         #expect(throws: Sound.Error.encoding(.other(2), bits: 4)) { try Signal<Float>(other) }
         let half = Microsoft.RIFF.WAVE(format: .init(encoding: .float, channels: 1, rate: 44_100, bits: 16), data: [Byte(bitPattern: 0), Byte(bitPattern: 0)])
         #expect(throws: Sound.Error.encoding(.float, bits: 16)) { try Signal<Float>(half) }
+        for bits in [UInt16(0), 33, .max] {
+            let whole = Microsoft.RIFF.WAVE(format: .init(encoding: .integer, channels: 1, rate: 44_100, bits: bits), data: [Byte(bitPattern: 0)])
+            #expect(throws: Sound.Error.encoding(.integer, bits: bits)) { try Signal<Float>(whole) }
+        }
     }
 
     @Test func `a width that is not a multiple of eight is divided by its container`() throws {
         let wave = try Microsoft.RIFF.WAVE(rate: 44_100, channels: 1, bits: 12, wholes: [16_384, -32_768])
         #expect(try Signal<Float>(wave).samples == [0.5, -1])
+    }
+
+    @Test func `a tick wider than 16 bits count keeps every sample`() throws {
+        let channels: UInt16 = 40_000
+        let wave = try Microsoft.RIFF.WAVE(rate: 44_100, channels: channels, integers: [Int16](repeating: 16_384, count: 2 * Int(channels)))
+        let sound = try Signal<Float>(wave)
+        #expect(sound.channels == Cardinal(UInt(channels)) && sound.count == 2)
+        #expect(sound.samples.allSatisfy { $0 == 0.5 })
+    }
+
+    @Test func `a WAVE of no channels fails with channels`() {
+        let none = Microsoft.RIFF.WAVE(format: .init(encoding: .integer, channels: 0, rate: 44_100, bits: 16), data: [])
+        #expect(throws: Sound.Error.signal(.channels)) { try Signal<Float>(none) }
     }
 
     @Test func `bytes past the last whole tick are left out`() throws {

@@ -47,9 +47,9 @@
             #expect(try abs(Self.level(middle) - Self.level(sound.channel(.zero))) < 0.05)
         }
 
-        @Test func `a speed that is not positive and a missing file fail with reader`() throws {
+        @Test func `a speed outside 1/32 to 32 and a missing file fail with reader`() throws {
             let (_, path) = try Self.written()
-            for speed in [0, -1, -Double.infinity] {
+            for speed in [0, -1, -Double.infinity, .leastNonzeroMagnitude, 1.0 / 64, 64, .infinity, .nan] {
                 #expect {
                     try Signal<Float>(decoding: path, rate: Self.rate, faster: speed)
                 } throws: { error in
