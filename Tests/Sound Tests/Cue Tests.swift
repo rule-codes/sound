@@ -50,11 +50,11 @@ import Testing
         #expect(try laid.channel(0)[150] == 1 && laid.channel(1)[150] == 1 && laid.channel(0)[199] == 50 && laid.channel(1)[199] == 50)
     }
 
-    @Test func `a cue that starts past the end of its source lays nothing`() throws {
+    @Test func `a cue that starts past the end of its source lays nothing, however late it enters`() throws {
         let rate = try Self.rate()
         let ramp = try Signal<Float>(rate: rate, channels: [(1...100).map(Float.init)])
         let laid = try Signal<Float>.laid(
-            [Sound.Cue(of: "ramp", at: 0, from: try Self.milliseconds(100), length: try Self.milliseconds(100), rise: 0, fall: 0, gain: 1)],
+            [Sound.Cue(of: "ramp", at: try Self.milliseconds(.max), from: try Self.milliseconds(100), length: try Self.milliseconds(100), rise: 0, fall: 0, gain: 1)],
             of: ["ramp": ramp],
             rate: rate,
             count: 200
