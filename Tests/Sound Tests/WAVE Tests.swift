@@ -75,7 +75,7 @@ import Testing
         let wave = try Microsoft.RIFF.WAVE(sound)
         #expect(wave.format.channels == 3 && wave.count == 3)
         let back = try Signal<Float>(wave)
-        #expect((0..<3).map { back.channel(Ordinal(UInt($0))) } == channels)
+        #expect(try (0..<3).map { try back.channel(Ordinal(UInt($0))) } == channels)
     }
 
     @Test(arguments: [UInt32(8_000), 44_100, 48_000, 96_000, 192_000, UInt32.max])

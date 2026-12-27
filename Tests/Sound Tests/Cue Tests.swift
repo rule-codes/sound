@@ -22,7 +22,7 @@ import Testing
             count: 300
         )
         #expect(laid.count == 300)
-        #expect(laid.channel(0)[99] == 0 && laid.channel(0)[100] == 100 && laid.channel(0)[199] == 298 && laid.channel(0)[200] == 0)
+        #expect(try laid.channel(0)[99] == 0 && laid.channel(0)[100] == 100 && laid.channel(0)[199] == 298 && laid.channel(0)[200] == 0)
     }
 
     @Test func `a cue enters on the tick nearest its instant, the later of two as near`() throws {
@@ -34,7 +34,7 @@ import Testing
             rate: rate,
             count: 200
         )
-        #expect(laid.channel(0)[100] == 0 && laid.channel(0)[101] == 1 && laid.channel(0)[160] == 60 && laid.channel(0)[161] == 0)
+        #expect(try laid.channel(0)[100] == 0 && laid.channel(0)[101] == 1 && laid.channel(0)[160] == 60 && laid.channel(0)[161] == 0)
     }
 
     @Test func `a sheet is cut to its length, and a source of one channel is laid on both`() throws {
@@ -47,7 +47,7 @@ import Testing
             count: 200
         )
         #expect(laid.count == 200 && laid.channels == 2)
-        #expect(laid.channel(0)[150] == 1 && laid.channel(1)[150] == 1 && laid.channel(0)[199] == 50 && laid.channel(1)[199] == 50)
+        #expect(try laid.channel(0)[150] == 1 && laid.channel(1)[150] == 1 && laid.channel(0)[199] == 50 && laid.channel(1)[199] == 50)
     }
 
     @Test func `stretches of a sound are joined end to end, each from the tick nearest its bounds, and empty ones left out`() throws {
@@ -59,6 +59,6 @@ import Testing
             try Self.milliseconds(90)..<Self.milliseconds(200),
         ])
         #expect(spliced.channels == 1)
-        #expect(spliced.channel(0) == (10..<20).map(Float.init) + (90..<100).map(Float.init))
+        #expect(try spliced.channel(0) == (10..<20).map(Float.init) + (90..<100).map(Float.init))
     }
 }

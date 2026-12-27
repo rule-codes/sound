@@ -34,7 +34,7 @@
             #expect(decoded.channels == 2 && decoded.rate == Self.rate)
             #expect(decoded.count >= 47_996 && decoded.count <= 48_004)
             for channel in [Ordinal.zero, Ordinal(UInt(1))] {
-                let (heard, original) = (decoded.channel(channel), sound.channel(channel))
+                let (heard, original) = try (decoded.channel(channel), sound.channel(channel))
                 #expect((2_400..<heard.count).allSatisfy { abs(heard[$0] - original[$0]) < 0.001 })
             }
         }
@@ -43,8 +43,8 @@
             let (sound, path) = try Self.written()
             let quick = try Signal<Float>(decoding: path, rate: Self.rate, faster: 2)
             #expect(quick.count >= 23_996 && quick.count <= 24_004)
-            let middle = Array(quick.channel(.zero).dropFirst(4_000).prefix(16_000))
-            #expect(abs(Self.level(middle) - Self.level(sound.channel(.zero))) < 0.05)
+            let middle = try Array(quick.channel(.zero).dropFirst(4_000).prefix(16_000))
+            #expect(try abs(Self.level(middle) - Self.level(sound.channel(.zero))) < 0.05)
         }
 
         @Test func `a speed that is not positive and a missing file fail with reader`() throws {
