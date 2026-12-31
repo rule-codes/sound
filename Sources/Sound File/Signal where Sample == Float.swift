@@ -37,7 +37,12 @@
             } catch {
                 throw .sound(error)
             }
-            let bytes = try Result { () throws(Microsoft.RIFF.Error) in try wave.serialize() }.mapError(Sound.File.Error.riff).get()
+            let bytes: [Byte]
+            do throws(Microsoft.RIFF.Error) {
+                bytes = try wave.serialize()
+            } catch {
+                throw .riff(error)
+            }
             do throws(File.System.Write.Atomic.Error) {
                 try File(path).write.atomic(bytes.span)
             } catch {

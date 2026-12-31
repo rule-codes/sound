@@ -1,17 +1,10 @@
 [
   {
-    "place": "Sources/Sound File/Signal where Sample == Float.swift write unseen",
-    "digest": "bd3db281df33ef99",
-    "claim": "safe",
-    "reason": "This line hands `Result.init(catching:)`, `mapError(_:)` and `get()` a closure that calls `wave.serialize()` and the case `Sound.File.Error.riff`. They state no condition: each runs what it is given, or gives back the value or throws the error it holds.",
-    "writer": 9614
-  },
-  {
-    "place": "Sources/Sound File/Signal where Sample == Float.swift write unseen",
-    "digest": "111b28d4fa34362d",
-    "claim": "safe",
-    "reason": "This line hands `Result.init(catching:)`, `mapError(_:)` and `get()` a closure that calls `wave.serialize()` and the case `Sound.File.Error.riff`. They state no condition: each runs what it is given, or gives back the value or throws the error it holds.",
-    "writer": 9614
+    "place": "Sources/Sound File/Signal where Sample == Float.swift Signal.write unrun",
+    "digest": "e8dc1ba14ffd7935",
+    "claim": "unreachable",
+    "reason": "`serialize` of a RIFF form throws only where the form is longer than a UInt32 can say, which takes a sound of more than 4 GiB of samples: no test holds one. The compiler asks for the catch, for `serialize` is declared to throw.",
+    "writer": 12314
   },
   {
     "place": "Sources/Sound/Microsoft.RIFF.WAVE.swift init conversion",
